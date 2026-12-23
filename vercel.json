@@ -1,0 +1,20 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/dev/(.*)", "destination": "/api/dev" },
+    { "source": "/api/dev", "destination": "/api/dev" },
+    { "source": "/dev", "destination": "/dev/index.html" },
+    { "source": "/dev/", "destination": "/dev/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/dev(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="midnight-lunar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0d14" />
+    <meta
+      name="description"
+      content="Selene is a quiet, dark-mode manhwa and webtoon reader for Android with an expanding multi-source catalog, pure OLED scrolling, offline downloads, and a 14-week reading sky."
+    />
+    <link rel="icon" type="image/svg+xml" href="/branding/selene-mark.svg" />
+    <link
+      rel="preload"
+      href="/fonts/DMSans.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/DMSerifDisplay.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <script>
+      try {
+        var saved = localStorage.getItem("selene-theme");
+        var valid = [
+          "midnight-lunar",
+          "ethereal-amethyst",
+          "pure-oled",
+          "paper",
+          "mist",
+          "dusk",
+          "winter",
+          "summer",
+          "autumn",
+          "sakura",
+        ];
+        if (saved && valid.indexOf(saved) !== -1) {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    </script>
+    <title>Selene · A home for the stories you stay up late to read</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

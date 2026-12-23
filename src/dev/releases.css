@@ -1,0 +1,97 @@
+.release-admin {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.release-admin .release-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.release-admin .release-actions :is(h2, strong) {
+  margin-right: auto;
+}
+.release-actions span,
+.release-admin summary {
+  color: var(--accent);
+  font-size: 14px;
+}
+.release-admin summary {
+  cursor: pointer;
+  margin: 10px 0;
+}
+.release-admin article {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 16px;
+  overflow-wrap: anywhere;
+}
+.release-admin ul {
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--muted);
+}
+.release-fields {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+.release-fields label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+.release-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+  padding: 16px;
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.release-facts dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.release-facts dd {
+  font-weight: 700;
+  margin: 4px 0 0;
+}
+.release-admin form section {
+  margin-bottom: 14px;
+}
+.release-admin form .release-actions {
+  margin-top: 16px;
+}
+.release-admin form input:focus-visible,
+.release-admin summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 680px) {
+  .release-fields {
+    grid-template-columns: 1fr;
+  }
+}
+.drive-settings {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+.drive-settings ol {
+  list-style: decimal;
+  padding-left: 20px;
+  margin: 16px 0;
+}
+.drive-settings li {
+  margin: 12px 0;
+}
+.drive-settings code {
+  display: block;
+  color: var(--accent);
+  user-select: all;
+  margin-top: 6px;
+}
