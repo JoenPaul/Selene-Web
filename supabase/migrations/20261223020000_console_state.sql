@@ -77,7 +77,7 @@ begin
     return jsonb_build_object('count', n);
 
   elsif mode = 'rate_clear' then
-    delete from selene_internal.console_auth_failures;
+    delete from selene_internal.console_auth_failures where true;
     return jsonb_build_object('ok', true);
 
   elsif mode = 'lock_acquire' then
