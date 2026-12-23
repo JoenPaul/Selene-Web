@@ -101,18 +101,25 @@ export function DownloadMeta({ showStaticNote }: { showStaticNote?: boolean }) {
         {releaseConfig.fileName} · {releaseConfig.sizeLabel} ·{" "}
         {releaseConfig.releasedDate}
       </span>
-      <span className="dl-meta-sep" aria-hidden="true">
-        ·
-      </span>
       {releaseConfig.backupUrl ? (
-        <a className="inline-link" href={releaseConfig.backupUrl}>
-          GitHub backup mirror
-        </a>
-      ) : (
-        <span className={showStaticNote ? "dl-status-active" : "dl-status"}>
-          {releaseConfig.staticNotice}
-        </span>
-      )}
+        <>
+          <span className="dl-meta-sep" aria-hidden="true">
+            ·
+          </span>
+          <a className="inline-link" href={releaseConfig.backupUrl}>
+            GitHub backup mirror
+          </a>
+        </>
+      ) : !releaseConfig.apkUrl ? (
+        <>
+          <span className="dl-meta-sep" aria-hidden="true">
+            ·
+          </span>
+          <span className={showStaticNote ? "dl-status-active" : "dl-status"}>
+            {releaseConfig.staticNotice}
+          </span>
+        </>
+      ) : null}
     </div>
   );
 }
